@@ -30,16 +30,18 @@ vars:
     HOME_NET: "[192.168.56.0/24]"
 
 af-packet:
-  - interface: enp0s8
+- interface: enp0s8
 ```
 
 <img width="1271" height="289" alt="image" src="https://github.com/user-attachments/assets/28508f53-621e-43c9-8d20-98f89ac0fce0" />
-<img width="1270" height="454" alt="image" src="https://github.com/user-attachments/assets/7e715ab6-eae7-4d98-ba23-f697550352cc" />
+<img width="1541" height="349" alt="image" src="https://github.com/user-attachments/assets/35ae7917-69bd-45d2-9ffb-c249cd73c470" />
 
-Оновлюємо набір правил Emerging Threats Open, перевіряємо конфігурацію та запускаємо Suricata в IDS-режимі через `systemd`:
+Оновлюємо набір правил Emerging Threats Open (із перевіркою списку джерел і оновленням їхнього індексу), перевіряємо конфігурацію та запускаємо Suricata в IDS-режимі через `systemd`:
 
 ```bash
 sudo suricata-update
+sudo suricata-update list-sources
+sudo suricata-update update-sources
 sudo suricata -T -c /etc/suricata/suricata.yaml -v
 sudo systemctl enable --now suricata
 sudo systemctl status suricata
@@ -56,8 +58,6 @@ sudo tail -f /var/log/suricata/fast.log
 ```bash
 sudo tail -f /var/log/suricata/eve.json | jq 'select(.event_type=="alert")'
 ```
-
-<img width="1295" height="256" alt="image" src="https://github.com/user-attachments/assets/12c6c6f3-1f8e-4eea-bcf5-74ef3bb6b103" />
 
 ## Атака 1 — Розвідка: Nmap сканування
 
